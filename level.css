@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+
+h1 {
+    font-size: 70px;
+    color: rgb(216, 68, 112);
+    font-family: 'Lilita One', cursive;
+    text-align:center
+}
+
+p {
+    color: #000000;
+    text-align:center;
+    font-size:14px;
+    margin-top:-30px;
+    font-family: arial black
+}

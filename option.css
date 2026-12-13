@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+/* makes the bg*/
+body {
+    background-size: cover;
+    background-position: center;
+    transition: background 0.5s ease;
+}
+
+/* the bg for buttercup */
+body.buttercup {
+    background-color: #dfffaa;
+    background-image:
+        repeating-radial-gradient(
+            ellipse at 50% 100%,
+            transparent 0px,
+            transparent 75px,
+            rgba(110, 190, 75, 0.45) 78px,
+            rgba(110, 190, 75, 0.45) 105px,
+            transparent 108px,
+            transparent 155px
+        ),
+        linear-gradient(90deg, #a9e8a0, #d8f5a0, #f5ffc9);
+}
+
+/* the bg for blossom */
+body.blossom {
+    background-color: #ffd4e0;
+    background-image:
+        repeating-radial-gradient(
+            ellipse at 50% 100%,
+            transparent 0px,
+            transparent 75px,
+            rgba(230, 100, 135, 0.4) 78px,
+            rgba(230, 100, 135, 0.4) 105px,
+            transparent 108px,
+            transparent 155px
+        ),
+        linear-gradient(90deg, #ffb6cc, #ffd4df, #fff0d9);
+}
+
+/* the bg for bubbles*/
+body.bubbles {
+    background-color: #c8f1ff;
+    background-image:
+        repeating-radial-gradient(
+            ellipse at 50% 100%,
+            transparent 0px,
+            transparent 75px,
+            rgba(70, 180, 220, 0.4) 78px,
+            rgba(70, 180, 220, 0.4) 105px,
+            transparent 108px,
+            transparent 155px
+        ),
+        linear-gradient(90deg, #91e4f5, #c4efff, #e5f8ff);
+}
+
+h1 {
+    font-size: 70px;
+    color: rgb(216, 68, 112);
+    font-family: 'Lilita One', cursive;
+    text-align:center
+}
+
+p {
+    color: #000000;
+    text-align:center;
+    font-size:14px;
+    margin-top:-30px;
+    font-family: arial black
+}
+
+.box{
+    width:40%;
+    height:60%;
+    background-color: antiquewhite;
+    border:8px rgb(0, 0, 0) solid;
+    align-items:center;
+    justify-content: center;
+    display:flex ;
+    position: absolute;
+    left:30%;
+    top:40%
+
+}
+
+.character{
+    width:70%;
+    margin-left:40px
+}
+
+.button {
+    position: absolute;
+    top: 110%;
+    width: 55px;
+    height: 55px;
+    background-color:rgb(216, 68, 112);
+    color: white;
+    border: 4px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    font-size: 28px;
+    font-family: 'Lilita One', cursive;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px rgb(25, 17, 11);
+    transition: 0.2s ease;
+}
+
+#switch1 {
+    left: 43%;
+}
+
+#switch2 {
+    left: 52%;
+}
+
+
+.button:active {
+    transform: translateY(3px);
+    box-shadow: 1px 1px 0px rgb(26, 16, 10);
+}
