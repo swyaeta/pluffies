@@ -28,7 +28,7 @@ body {
 
 h1 {
     margin: 0 0 1vh;
-    font-size: 150px;
+    font-size: clamp(40px,30vh,140px);
     color: rgb(190, 60, 99);
     font-family: 'Lilita One', cursive;
     text-shadow: 0 6px 0 rgba(59, 31, 74, .3);
