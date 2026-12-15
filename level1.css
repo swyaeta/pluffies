@@ -1,10 +1,11 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 
 :root {
     --board: rgb(182, 42, 89);
+    --blush: rgb(255, 225, 235);
     --white: #fff;
     --black: #000;
-
     --run-flip: 1;
     --attack-flip: -1;
 }
@@ -45,6 +46,8 @@ body.running .bgscroll {
     to   { transform: translateX(-50%); }
 }
 
+
+
 .bgeffects {
     position: fixed;
     inset: 0;
@@ -54,52 +57,58 @@ body.running .bgscroll {
 
 .bgeffects div {
     position: absolute;
-    animation: none !important;
+    top: -6%;
+    width: 12px;
+    height: 12px;
+    color: var(--white);
+    font-size: 18px;
+    line-height: 12px;
+    background: transparent;
+    animation: fall 8s linear infinite;
 }
 
-.first  { left: 12%; top: 22%; }
-.second { left: 78%; top: 16%; }
-.third  { left: 48%; top: 62%; }
+.first  { left: 12%; animation-duration: 9s; animation-delay: -2s; }
+.second { left: 78%; animation-duration: 7s; animation-delay: -5s; }
+.third  { left: 48%; animation-duration: 11s; animation-delay: -8s; }
 
-.fourth, .fifth, .sixth, .seventh, .eighth {
-    display: none;
+@keyframes fall {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(24px, 112vh); }
 }
+
+
+
+/* INTRO AND RESULT BOARDS */
 
 .warning,
 .result {
     color: var(--white);
     text-align: center;
     background-color: var(--board);
-    border: 5px solid var(--white);
-    border-radius: 22px;
-    text-shadow: 2px 2px 0 var(--black);
-
+    border: 8px solid var(--black);
+    border-radius: 20px;
     box-shadow:
-        0 0 0 5px var(--black),
-        9px 11px 0 5px var(--black);
-
-    outline: 3px dashed rgba(255, 255, 255, 0.55);
-    outline-offset: -18px;
+        inset 0 0 0 4px var(--white),
+        6px 6px 0 var(--black);
 }
 
-.warning h1,
+
 .result h1 {
     margin: 10px 0;
-    font-size: clamp(32px, 6vw, 54px);
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(34px, 7vw, 62px);
     font-weight: normal;
-    letter-spacing: 1px;
+    color: var(--white);
+    text-shadow: 3px 3px 0 var(--black);
 }
 
-.warning h2 {
-    margin: 10px 0;
-    font-weight: normal;
-    font-size: clamp(22px, 3.5vw, 30px);
-}
 
 .warning p,
 .result p {
     margin: 10px 0;
-    font-size: clamp(18px, 2.6vw, 24px);
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: clamp(13px, 2vw, 20px);
+    color: var(--blush);
 }
 
 .intro {
@@ -114,7 +123,7 @@ body.running .bgscroll {
 
 .warning {
     width: min(90%, 560px);
-    padding: 42px 34px;
+    padding: 40px 34px;
 }
 
 @keyframes introFade {
@@ -122,12 +131,15 @@ body.running .bgscroll {
         opacity: 1;
         visibility: visible;
     }
+
     100% {
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
     }
 }
+
+/* LIVES */
 
 .lives {
     position: fixed;
@@ -136,16 +148,16 @@ body.running .bgscroll {
     z-index: 10;
     display: flex;
     gap: 6px;
-    padding: 6px 16px 8px;
+    padding: 6px 14px 8px;
     font-size: 30px;
     line-height: 1;
     color: var(--white);
     background-color: var(--board);
-    border: 3px solid var(--white);
-    border-radius: 999px;
+    border: 4px solid var(--black);
+    border-radius: 10px;
     box-shadow:
-        0 0 0 3px var(--black),
-        4px 5px 0 3px var(--black);
+        inset 0 0 0 2px var(--white),
+        4px 4px 0 var(--black);
 }
 
 .lives .lost {
@@ -159,9 +171,11 @@ body.running .bgscroll {
     display: none !important;
 }
 
+/* CHARACTERS */
+
 .character {
     position: absolute;
-    bottom: 9%;
+    bottom: 1%;
     width: clamp(85px, 15vw, 155px);
     height: clamp(100px, 27vh, 220px);
     object-fit: contain;
@@ -187,7 +201,7 @@ body.running .bgscroll {
 }
 
 @keyframes princessRun {
-    from { transform: translateY(0)    scaleX(var(--flip)); }
+    from { transform: translateY(0) scaleX(var(--flip)); }
     to   { transform: translateY(-8px) scaleX(var(--flip)); }
 }
 
@@ -214,11 +228,12 @@ body.running #girl.jumping {
     filter: brightness(2) saturate(0.3) drop-shadow(0 0 8px var(--white));
 }
 
+/* LASER */
+
 .laser {
     display: none;
     position: absolute;
     z-index: 8;
-    bottom: 12%;
     left: 0;
     width: 100%;
     height: 22px;
@@ -247,16 +262,21 @@ body.running #girl.jumping {
         transform: scaleX(0);
         opacity: 0;
     }
+
     30% { opacity: 1; }
+
     70% {
         transform: scaleX(1);
         opacity: 1;
     }
+
     100% {
         transform: scaleX(1);
         opacity: 0;
     }
 }
+
+/* PROJECTILES */
 
 .projectile {
     display: none;
@@ -278,14 +298,17 @@ body.running #girl.jumping {
 
 @keyframes fly {
     from {
-        left: 68%;
+        left: var(--from, 68%);
         transform: rotate(var(--tilt, 0deg)) scale(0.7);
     }
+
     to {
         left: 8%;
         transform: rotate(calc(var(--tilt, 0deg) + var(--spin, 360deg))) scale(1.2);
     }
 }
+
+/* END BOARD */
 
 .result {
     display: none;
@@ -294,13 +317,13 @@ body.running #girl.jumping {
     left: 50%;
     z-index: 30;
     width: min(90%, 520px);
-    padding: 42px 34px;
+    padding: 40px 34px;
     flex-direction: column;
     align-items: center;
     transform: translate(-50%, -50%);
     box-shadow:
-        0 0 0 5px var(--black),
-        9px 11px 0 5px var(--black),
+        inset 0 0 0 4px var(--white),
+        6px 6px 0 var(--black),
         0 0 0 100vmax rgba(0, 0, 0, 0.55);
 }
 
@@ -314,6 +337,7 @@ body.running #girl.jumping {
         opacity: 0;
         transform: translate(-50%, -50%) scale(0.7);
     }
+
     to {
         opacity: 1;
         transform: translate(-50%, -50%) scale(1);
@@ -322,35 +346,103 @@ body.running #girl.jumping {
 
 .result button {
     margin-top: 14px;
-    padding: 12px 30px;
-    font-family: inherit;
-    font-size: 22px;
+    min-width: 120px;
+    height: 50px;
+    padding: 0 26px;
+    font-family: 'Lilita One', cursive;
+    font-size: 26px;
     color: var(--board);
-    background-color: var(--white);
-    border: 4px solid var(--black);
-    border-radius: 14px;
-    box-shadow: 4px 5px 0 var(--black);
+    background-color: var(--blush);
+    border: 5px solid var(--black);
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--black);
     cursor: pointer;
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
-.result button:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 7px 0 var(--black);
-}
-
 .result button:active {
-    transform: translate(3px, 4px);
-    box-shadow: 1px 1px 0 var(--black);
+    transform: scale(0.95);
+    box-shadow: 2px 2px 0 var(--black);
 }
 
 .result button:focus-visible {
-    outline: 3px solid var(--black);
+    outline: 3px solid var(--white);
     outline-offset: 3px;
 }
 
+/* LASER POSITIONS */
+
+.laser.low  { bottom: 12%; }
+.laser.high { bottom: 46%; }
+
+.laser.warn {
+    display: block;
+    height: 4px;
+    margin-bottom: 9px;
+    border-radius: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #ff174f 0 18px,
+        transparent 18px 34px
+    );
+    box-shadow: none;
+    animation: warnBlink 0.2s steps(2) infinite;
+}
+
+@keyframes warnBlink {
+    50% { opacity: 0.15; }
+}
+
+#princess.charging {
+    filter: drop-shadow(0 0 10px #ff174f)
+            drop-shadow(0 0 22px #ff174f);
+}
+
+/* HIT EFFECTS */
+
+.game.shake {
+    animation: shake 0.35s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-10px, 4px); }
+    40% { transform: translate(9px, -5px); }
+    60% { transform: translate(-7px, 3px); }
+    80% { transform: translate(5px, -2px); }
+}
+
+.spark {
+    position: fixed;
+    z-index: 12;
+    font-size: 38px;
+    line-height: 1;
+    pointer-events: none;
+    animation: sparkRise 0.7s ease-out forwards;
+}
+
+@keyframes sparkRise {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(0.6);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50px) scale(1.4);
+    }
+}
+
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-    .result.show {
+    .result.show,
+    .game.shake {
         animation: none;
+    }
+
+    .bgeffects div {
+        animation: none;
+        top: 30%;
     }
 }
