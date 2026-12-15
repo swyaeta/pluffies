@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff8ed">
+    <title>Palace Attack | Pluffies</title>
+    <link rel="stylesheet" href="level1.css">
+</head>
+
+<body>
+
+    <div class="bg">
+        <div class="bgscroll"></div>
+    </div>
+
+    <div class="bgeffects">
+        <div class="first">✨</div>
+        <div class="second">✦</div>
+        <div class="third">❀</div>
+        <div class="fourth">💎</div>
+        <div class="fifth">💰</div>
+        <div class="sixth">✧</div>
+        <div class="seventh">🎀</div>
+        <div class="eighth">✨</div>
+    </div>
+
+    <!-- INTRO BOARD -->
+    <div class="intro" id="intro">
+        <div class="warning">
+            <h1>⚠ WARNING! ⚠</h1>
+            <h2>PRINCESS MORBUCKS IS GOING TO ATTACK!</h2>
+            <p>SAVE YOURSELF!</p>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <main class="game">
+
+        <img id="girl" class="character"
+            src="images/buttercup.png" alt="Powerpuff Girl">
+
+        <img id="princess" class="character"
+            src="images/princess.png" alt="Princess Morbucks">
+
+        <!-- LASER -->
+        <div id="laser" class="laser"></div>
+
+        <!-- MAGIC PROJECTILE -->
+        <div id="magic" class="magic">✦</div>
+
+        <!-- END BOARD -->
+        <div class="result" id="result">
+            <h1 id="resultTitle"></h1>
+            <p id="resultText"></p>
+            <button onclick="location.reload()">PLAY AGAIN</button>
+        </div>
+
+    </main>
+
+    <script src="level1.js"></script>
+
+</body>
+</html>
