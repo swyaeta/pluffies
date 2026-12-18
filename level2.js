@@ -2,142 +2,383 @@
 const girl = document.getElementById("girl");
 const fuzzy = document.getElementById("fuzzy");
 const start = document.getElementById("start");
+const play = document.querySelector(".play");
 const attack = document.getElementById("attack");
-const magic = document.getElementById("magic");
+const livesBox = document.getElementById("lives");
 const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const resultText = document.getElementById("resultText");
 
+const characters = {
+    buttercup: "images/buttercup.png",
+    blossom: "images/blossom.png",
+    bubbles: "images/bubbles.png"
+};
+
+const selected = new URLSearchParams(location.search).get("character");
+girl.src = characters[selected] || characters.buttercup;
+
 let lives = 3;
-let fuzzyHits = 0;
+let fuzzyHealth = 30;
 let jumping = false;
 let attacking = false;
-let gameOver = false;
 let gameStarted = false;
+let gameOver = false;
 
-const livesBox = document.createElement("div");
-livesBox.id = "lives";
-livesBox.textContent = "❤️ ❤️ ❤️";
-document.querySelector(".play").appendChild(livesBox);
-
-const healthBox = document.createElement("div");
-healthBox.id = "fuzzyHealth";
-healthBox.textContent = "FUZZY: 5";
-document.querySelector(".play").appendChild(healthBox);
-
-
-
-setTimeout(() => {
-    start.style.display = "none";
-    gameStarted = true;
-}, 3000);
-
-
+let attackTimer;
+let gameTimer;
+let fuzzyPunchTimer;
 
 function updateLives() {
     livesBox.textContent = "❤️ ".repeat(lives);
 }
 
+function hitFuzzy() {
+    if (gameOver) return;
 
+    fuzzyHealth--;
+    fuzzy.classList.add("hit");
 
-function girlAttack() {
-    if (attacking || gameOver || !gameStarted) return;
+    setTimeout(() => {
+        fuzzy.classList.remove("hit");
+    }, 300);
+
+    if (fuzzyHealth <= 0) {
+        endGame(true);
+    }
+}
+
+function hitGirl() {
+    if (gameOver || jumping) return;
+
+    lives--;
+    updateLives();
+
+    girl.classList.add("hit");
+
+    setTimeout(() => {
+        girl.classList.remove("hit");
+    }, 300);
+
+    if (lives <= 0) {
+        endGame(false);
+    }
+}
+
+/* this is the punch throw by the player*/
+
+function punch() {
+    if (!gameStarted || gameOver || attacking) return;
 
     attacking = true;
 
-    girl.style.animation = "girlAttack 0.4s";
+    let move = girl.animate([
+        { transform: "translateX(0)" },
+        { transform: "translateX(300px) rotate(-8deg)", offset: 0.4 },
+        { transform: "translateX(300px) rotate(8deg)", offset: 0.6 },
+        { transform: "translateX(0)" }
+    ], {
+        duration: 800,
+        easing: "ease-in-out"
+    });
 
     attack.textContent = "💥";
     attack.style.display = "block";
-    attack.style.left = "28%";
-    attack.style.bottom = "35%";
+    attack.style.left = "55%";
+    attack.style.bottom = "30%";
 
-    attack.animate([
-        { left: "28%", opacity: 1 },
-        { left: "75%", opacity: 0 }
+    setTimeout(() => {
+        if (!gameOver) {
+            hitFuzzy();
+
+            if (!gameOver) {
+                clearTimeout(fuzzyPunchTimer);
+
+                fuzzyPunchTimer = setTimeout(() => {
+                    fuzzyPunch();
+                }, 4000);
+            }
+        }
+
+        attack.style.display = "none";
+    }, 420);
+
+    move.onfinish = () => {
+        attacking = false;
+    };
+}
+
+/* this is to fuzzy attack back after a punch */
+
+function fuzzyPunch() {
+    if (gameOver || !gameStarted) return;
+
+    let warning = document.createElement("div");
+    warning.textContent = "WATCH OUT!!";
+
+    warning.style.position = "absolute";
+    warning.style.top = "25%";
+    warning.style.left = "50%";
+    warning.style.transform = "translateX(-50%)";
+    warning.style.color = "#713b20";
+    warning.style.fontFamily = "'Lilita One', cursive";
+    warning.style.fontSize = "35px";
+    warning.style.zIndex = "20";
+    warning.style.whiteSpace = "nowrap";
+    warning.style.textShadow = "2px 2px 0 #fff1d5";
+
+    play.appendChild(warning);
+
+    setTimeout(() => {
+        if (gameOver) {
+            warning.remove();
+            return;
+        }
+
+        let move = fuzzy.animate([
+            { transform: "translateX(0)" },
+            { transform: "translateX(-300px) rotate(-10deg)", offset: 0.4 },
+            { transform: "translateX(-300px) rotate(10deg)", offset: 0.6 },
+            { transform: "translateX(0)" }
+        ], {
+            duration: 1000,
+            easing: "ease-in-out"
+        });
+
+        setTimeout(() => {
+            if (gameOver) return;
+
+            let punchEffect = document.createElement("div");
+            punchEffect.className = "magic";
+            punchEffect.textContent = "💥";
+            punchEffect.style.display = "block";
+            punchEffect.style.right = "35%";
+            punchEffect.style.bottom = "30%";
+
+            play.appendChild(punchEffect);
+
+            if (!jumping) {
+                hitGirl();
+            }
+
+            setTimeout(() => {
+                punchEffect.remove();
+            }, 400);
+
+        }, 450);
+
+        move.onfinish = () => {
+            fuzzy.style.transform = "";
+            warning.remove();
+        };
+
+    }, 3000);
+}
+
+
+/* this is the function for the bomb attack */
+
+function bomb() {
+    if (!gameStarted || gameOver || attacking) return;
+
+    attacking = true;
+
+    let ball = document.createElement("div");
+    ball.className = "bomb";
+    ball.textContent = "💣";
+    ball.style.left = "25%";
+    ball.style.bottom = "28%";
+
+    play.appendChild(ball);
+
+    let move = ball.animate([
+        { left: "25%", bottom: "28%", transform: "rotate(0deg)" },
+        { left: "75%", bottom: "32%", transform: "rotate(360deg)" }
     ], {
-        duration: 500,
-        fill: "forwards"
+        duration: 650
     });
 
-    fuzzyHits++;
-    healthBox.textContent = "FUZZY: " + (5 - fuzzyHits);
+    move.onfinish = () => {
+        ball.remove();
 
-    fuzzy.style.animation = "fuzzyHit 0.4s";
+        if (gameOver) {
+            attacking = false;
+            return;
+        }
 
-    setTimeout(() => {
-        attack.style.display = "none";
-        girl.style.animation = "";
-        fuzzy.style.animation = "";
+        let blast = document.createElement("div");
+        blast.className = "explosion";
+        blast.textContent = "💥";
+        blast.style.left = "73%";
+        blast.style.bottom = "28%";
+
+        play.appendChild(blast);
+
+        hitFuzzy();
+
+        setTimeout(() => {
+            blast.remove();
+        }, 500);
 
         attacking = false;
-
-        if (fuzzyHits >= 5) {
-            endGame(true);
-        }
-    }, 600);
+    };
 }
 
+/* this is for the lser attack  */
 
+function laser() {
+    if (!gameStarted || gameOver || attacking) return;
 
-function jump() {
-    if (jumping || gameOver || !gameStarted) return;
+    attacking = true;
 
-    jumping = true;
-    girl.style.animation = "jump 0.7s";
+    let beam = document.createElement("div");
+    beam.className = "laser";
+
+    play.appendChild(beam);
+
+    requestAnimationFrame(() => {
+        beam.classList.add("show");
+    });
 
     setTimeout(() => {
-        girl.style.animation = "";
-        jumping = false;
-    }, 700);
+        if (!gameOver) {
+            hitFuzzy();
+        }
+    }, 300);
+
+    setTimeout(() => {
+        beam.remove();
+        attacking = false;
+    }, 850);
 }
 
+/* this is for the jump of the girls */
+
+function jump() {
+    if (!gameStarted || gameOver || jumping) return;
+
+    jumping = true;
+    girl.classList.add("jumping");
+
+    setTimeout(() => {
+        girl.classList.remove("jumping");
+        jumping = false;
+    }, 850);
+}
+
+/* this is for the attacks of fuzzy */
 
 function fuzzyAttack() {
     if (gameOver || !gameStarted) return;
 
-    magic.textContent = "⚠️";
-    magic.style.display = "block";
-    magic.style.right = "27%";
-    magic.style.bottom = "30%";
+    let attacks = [
+        { symbol: "🪓", type: "log", speed: 750 },
+        { symbol: "🌿", type: "grass", speed: 850 },
+        { symbol: "💨", type: "wind", speed: 650 }
+    ];
 
-    magic.animate([
-        { right: "27%", opacity: 1 },
-        { right: "70%", opacity: 1 }
-    ], {
-        duration: 1200,
-        fill: "forwards"
-    });
+    let random = Math.floor(Math.random() * attacks.length);
+    let move = attacks[random];
+
+    fuzzy.classList.add("moving");
 
     setTimeout(() => {
+        fuzzy.classList.remove("moving");
+
         if (gameOver) return;
 
-        if (!jumping) {
-            lives--;
-            updateLives();
+        let thing = document.createElement("div");
+        thing.className = "magic " + move.type;
+        thing.textContent = move.symbol;
+        thing.style.display = "block";
+        thing.style.right = "12%";
+        thing.style.bottom = "17%";
 
-            girl.style.animation = "fuzzyHit 0.4s";
+        play.appendChild(thing);
 
-            setTimeout(() => {
-                girl.style.animation = "";
-            }, 400);
+        let fly = thing.animate([
+            { right: "12%", bottom: "17%", transform: "rotate(0deg)" },
+            { right: "75%", bottom: "17%", transform: "rotate(-360deg)" }
+        ], {
+            duration: move.speed,
+            easing: "linear"
+        });
 
-            if (lives <= 0) {
-                endGame(false);
+        fly.onfinish = () => {
+            if (!gameOver && !jumping) {
+                hitGirl();
             }
-        }
 
-        magic.style.display = "none";
-    }, 1200);
+            thing.remove();
+
+            if (!gameOver) {
+                attackTimer = setTimeout(fuzzyAttack, 350);
+            }
+        };
+
+    }, 300);
 }
 
+/* this is the satrt button */
 
+setTimeout(() => {
+    if (gameOver) return;
+
+    start.style.display = "none";
+    gameStarted = true;
+
+    fuzzyAttack();
+
+    gameTimer = setTimeout(() => {
+        endGame(false);
+    }, 60000);
+
+}, 3000);
+
+/* these are the attack buttons*/
+
+document.querySelectorAll(".moves button").forEach(button => {
+    button.addEventListener("click", () => {
+        if (button.dataset.move === "punch") punch();
+        if (button.dataset.move === "bomb") bomb();
+        if (button.dataset.move === "laser") laser();
+    });
+});
+
+/* this is for the keyboards attacks!! */
+
+document.addEventListener("keydown", (e) => {
+    if (gameOver) return;
+
+    if (e.code === "Enter") {
+        e.preventDefault();
+        if (!e.repeat) bomb();
+    }
+
+    if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) jump();
+    }
+});
+
+/* this for the end game */
 
 function endGame(won) {
     if (gameOver) return;
 
     gameOver = true;
-    result.style.display = "flex";
+    gameStarted = false;
+
+    clearTimeout(attackTimer);
+    clearTimeout(gameTimer);
+    clearTimeout(fuzzyPunchTimer);
+
+    document.querySelectorAll(".laser, .bomb, .explosion, .magic").forEach(item => {
+        item.remove();
+    });
+
+    attack.style.display = "none";
+    result.classList.add("show");
 
     if (won) {
         resultTitle.textContent = "YOU WON!";
@@ -147,31 +388,3 @@ function endGame(won) {
         resultText.textContent = "Fuzzy won this round!";
     }
 }
-
-
-
-document.addEventListener("keydown", (e) => {
-    if (gameOver) return;
-
-    if (e.code === "Enter") {
-        e.preventDefault();
-
-        if (!e.repeat) {
-            girlAttack();
-        }
-    }
-
-    if (e.code === "Space") {
-        e.preventDefault();
-
-        if (!e.repeat) {
-            jump();
-        }
-    }
-});
-
-
-
-setInterval(() => {
-    fuzzyAttack();
-}, 3500);

@@ -15,20 +15,31 @@
     <div class="start" id="start">
         <div class="intro">
             <h2>THE HILL BELONGS TO FUZZY!</h2>
-            <h2>Enter to attack and Space to jump</h2>
+            <h2>Enter to throw bombs and Space to jump</h2>
         </div>
     </div>
 
     <main class="play">
 
         <img id="girl" class="character"
-            src="images/buttercup.png" alt="Powerpuff Girl">
+            src="images/buttercup.png" alt="Buttercup">
 
         <img id="fuzzy" class="character"
             src="images/fuzzy.png" alt="Fuzzy Lumpkins">
 
         <div id="attack" class="attack"></div>
-        <div id="magic" class="magic">✦</div>
+        <div id="magic" class="magic"></div>
+
+        <div class="moves">
+            <button data-move="punch" title="Punch">👊</button>
+            <button data-move="bomb" title="Bomb">💣</button>
+            <button data-move="laser" title="Laser">⚡</button>
+        </div>
+
+        <div id="warningText"></div>
+
+        <div id="lives">❤️ ❤️ ❤️</div>
+
         <div class="result" id="result">
             <h1 id="resultTitle"></h1>
             <p id="resultText"></p>
