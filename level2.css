@@ -1,27 +1,211 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
 
 body {
-    margin: 0;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow: hidden;
+    font-family: 'Lilita One', cursive;
+    text-align: center;
+
+    background-image: url("images/bg2.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+.start {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
     display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.intro {
+    width: min(90%, 550px);
+    padding: 25px;
+    background: #fff4d9;
+    border: 5px solid #9b633e;
+    border-radius: 25px;
+    box-shadow: 0 8px 0 #70452d;
+}
+
+.intro h2 {
+    color: #74472e;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+
+
+.play {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+
+.character {
+    position: absolute;
+    bottom: 8%;
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+#girl {
+    left: 12%;
+}
+
+#fuzzy {
+    right: 12%;
+}
+
+
+
+.attack {
+    position: absolute;
+    display: none;
+    z-index: 4;
+    font-size: 42px;
+    pointer-events: none;
+}
+
+
+
+.magic {
+    position: absolute;
+    display: none;
+    z-index: 4;
+    font-size: 38px;
+    pointer-events: none;
+}
+
+
+
+#lives {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    z-index: 5;
+    font-size: 27px;
+    color: #70452d;
+}
+
+
+
+#fuzzyHealth {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 5;
+    font-size: 22px;
+    color: #70452d;
+}
+
+
+
+@keyframes jump {
+    0%, 100% {
+        bottom: 8%;
+    }
+
+    50% {
+        bottom: 30%;
+    }
+}
+
+@keyframes girlAttack {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(25px) rotate(-8deg);
+    }
+}
+
+@keyframes fuzzyHit {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-15px);
+    }
+
+    75% {
+        transform: translateX(15px);
+    }
+}
+
+@keyframes fuzzyMove {
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(-25px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+
+.result {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4vh;
-    padding: 4vh 16px;
-    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
 }
 
-.bg {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
+.result h1 {
+    color: white;
+    font-size: 45px;
 }
-.bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+
+.result p {
+    color: white;
+    font-size: 23px;
+}
+
+.result button {
+    font-family: 'Lilita One', cursive;
+    font-size: 20px;
+    padding: 12px 28px;
+    border: 3px solid #9b633e;
+    border-radius: 15px;
+    background: #ffe29b;
+    color: #74472e;
+    cursor: pointer;
+}
+
+.result button:hover {
+    background: #ffd36b;
 }
