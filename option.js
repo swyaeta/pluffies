@@ -84,6 +84,17 @@ let musicOn = false;
 
 music.volume = 0.3;
 
+// try to play music when the page opens
+window.addEventListener("load", () => {
+    music.play().then(() => {
+        musicOn = true;
+        musicBtn.textContent = "🔊";
+    }).catch(() => {
+        musicOn = false;
+        musicBtn.textContent = "🔇";
+    });
+});
+
 // turn the music on and off
 musicBtn.addEventListener("click", () => {
     if (musicOn) {
@@ -91,9 +102,10 @@ musicBtn.addEventListener("click", () => {
         musicBtn.textContent = "🔇";
         musicOn = false;
     } else {
-        music.play();
-        musicBtn.textContent = "🔊";
-        musicOn = true;
+        music.play().then(() => {
+            musicOn = true;
+            musicBtn.textContent = "🔊";
+        }).catch(() => {});
     }
 });
 

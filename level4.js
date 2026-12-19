@@ -1,3 +1,4 @@
+
 const start = document.getElementById("start");
 const girls = document.querySelectorAll(".girlBox img");
 const mojo = document.getElementById("mojo");
@@ -17,7 +18,7 @@ music.volume = 0.2;
 mojoLaugh.volume = 0.5;
 attackSound.volume = 0.5;
 
-let musicOn = true;
+let musicOn = false;
 let lives = 8;
 let mojoLives = 80;
 let gameOver = false;
@@ -31,20 +32,26 @@ function updateLives() {
     teamLives.textContent = "❤️ ".repeat(lives);
 }
 
-// turn the background music on and off
+// try to play the background music
 function playMusic() {
-    if (musicOn) {
-        music.play().catch(() => {});
+    music.play().then(() => {
+        musicOn = true;
         musicBtn.textContent = "🔊";
-    } else {
-        music.pause();
+    }).catch(() => {
+        musicOn = false;
         musicBtn.textContent = "🔇";
-    }
+    });
 }
 
+// turn the music on and off
 musicBtn.addEventListener("click", () => {
-    musicOn = !musicOn;
-    playMusic();
+    if (musicOn) {
+        music.pause();
+        musicOn = false;
+        musicBtn.textContent = "🔇";
+    } else {
+        playMusic();
+    }
 });
 
 // play a sound from the beginning
@@ -240,6 +247,8 @@ function endGame(win) {
     clearInterval(moveTimer);
 
     music.pause();
+    musicOn = false;
+    musicBtn.textContent = "🔇";
 
     if (warning) {
         warning.remove();
@@ -261,6 +270,7 @@ function startGame() {
     start.style.display = "none";
     updateLives();
 
+    // try to start the music automatically
     playMusic();
 
     attackTimer = setInterval(mojoAttack, 1300);

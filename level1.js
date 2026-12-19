@@ -15,25 +15,33 @@ music.volume = 0.2;
 const attackSound = new Audio("music/attack.mp3");
 attackSound.volume = 0.5;
 
-let musicOn = true;
+let musicOn = false;
 
+// trying to play the music automatically
 function playMusic() {
-    if (musicOn) {
-        music.play().catch(() => {});
-    }
+    music.play().then(() => {
+        musicOn = true;
+        musicBtn.textContent = "🔊";
+    }).catch(() => {
+        musicOn = false;
+        musicBtn.textContent = "🔇";
+    });
 }
+
+// try playing when the page opens
+window.addEventListener("load", () => {
+    playMusic();
+});
 
 /* button to turn the music on and off */
 
 musicBtn.addEventListener("click", () => {
-    musicOn = !musicOn;
-
     if (musicOn) {
-        playMusic();
-        musicBtn.textContent = "🔊";
-    } else {
         music.pause();
+        musicOn = false;
         musicBtn.textContent = "🔇";
+    } else {
+        playMusic();
     }
 });
 
@@ -515,6 +523,11 @@ function endGame(won) {
     running = false;
 
     document.body.classList.remove("running");
+
+    // stop the music when the game ends
+    music.pause();
+    musicOn = false;
+    musicBtn.textContent = "🔇";
 
     if (attack) {
         attack.parts.forEach(part => {

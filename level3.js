@@ -20,24 +20,32 @@ music.volume = 0.2;
 const attackSound = new Audio("music/attack.mp3");
 attackSound.volume = 0.5;
 
-let musicOn = true;
+let musicOn = false;
 
+// try to play music automatically
 function playMusic() {
-    if (musicOn) {
-        music.play().catch(() => {});
-    }
+    music.play().then(() => {
+        musicOn = true;
+        musicBtn.textContent = "🔊";
+    }).catch(() => {
+        musicOn = false;
+        musicBtn.textContent = "🔇";
+    });
 }
+
+// try playing when the page opens
+window.addEventListener("load", () => {
+    playMusic();
+});
 
 // turning the music on and off
 musicBtn.addEventListener("click", () => {
-    musicOn = !musicOn;
-
     if (musicOn) {
-        playMusic();
-        musicBtn.textContent = "🔊";
-    } else {
         music.pause();
+        musicOn = false;
         musicBtn.textContent = "🔇";
+    } else {
+        playMusic();
     }
 });
 
@@ -83,6 +91,8 @@ function endGame(won) {
 
     // stopping the music when the game ends
     music.pause();
+    musicOn = false;
+    musicBtn.textContent = "🔇";
 
     him.classList.remove("show");
     laser.classList.remove("show");
@@ -229,9 +239,6 @@ function himAttack() {
 // shooting a laser when HIM is clicked
 function shootLaser() {
     if (!gameStarted || gameOver || !himVisible) return;
-
-    // starting the music after the first click
-    playMusic();
 
     himVisible = false;
     clearTimeout(attackTimer);
