@@ -25,37 +25,37 @@ let currentGirl = 0;
 const girlImage = document.getElementById("girl");
 const description = document.getElementById("description");
 
-// Get the selected level from the URL
+// get the selected level from the URL
 const params = new URLSearchParams(window.location.search);
 const selectedLevel = params.get("level");
 
 function showGirl() {
     const girl = girls[currentGirl];
 
-    // this changes the character
+    // change the character
     girlImage.src = girl.image;
     girlImage.alt = girl.name;
 
-    // this changes the bg
+    // change the background
     document.body.className = girl.background;
 
-    // this changes as girl changes
+    // update the description
     description.textContent = girl.description;
 }
 
-// this is for the right button
+// right button
 document.getElementById("switch2").addEventListener("click", () => {
     currentGirl = (currentGirl + 1) % girls.length;
     showGirl();
 });
 
-// this is for the left button
+// left button
 document.getElementById("switch1").addEventListener("click", () => {
     currentGirl = (currentGirl - 1 + girls.length) % girls.length;
     showGirl();
 });
 
-// this is for the GO button
+// GO button
 document.getElementById("go").addEventListener("click", () => {
 
     const levels = {
@@ -73,8 +73,28 @@ document.getElementById("go").addEventListener("click", () => {
 
     const selectedGirl = girls[currentGirl].name.toLowerCase();
 
-    window.location.href =
-        `${destination}?character=${selectedGirl}`;
+    window.location.href = `${destination}?character=${selectedGirl}`;
+});
+
+// music button
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+let musicOn = false;
+
+music.volume = 0.3;
+
+// turn the music on and off
+musicBtn.addEventListener("click", () => {
+    if (musicOn) {
+        music.pause();
+        musicBtn.textContent = "🔇";
+        musicOn = false;
+    } else {
+        music.play();
+        musicBtn.textContent = "🔊";
+        musicOn = true;
+    }
 });
 
 showGirl();
