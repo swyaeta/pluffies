@@ -9,6 +9,35 @@ const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const resultText = document.getElementById("resultText");
 
+// putting the music and sounds here
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+music.volume = 0.2;
+
+const attackSound = new Audio("music/attack.mp3");
+attackSound.volume = 0.5;
+
+let musicOn = true;
+
+function playMusic() {
+    if (musicOn) {
+        music.play().catch(() => {});
+    }
+}
+
+musicBtn.addEventListener("click", () => {
+    musicOn = !musicOn;
+
+    if (musicOn) {
+        playMusic();
+        musicBtn.textContent = "🔊";
+    } else {
+        music.pause();
+        musicBtn.textContent = "🔇";
+    }
+});
+
 const characters = {
     buttercup: "images/buttercup.png",
     blossom: "images/blossom.png",
@@ -29,10 +58,12 @@ let attackTimer;
 let gameTimer;
 let fuzzyPunchTimer;
 
+// updating the hearts when buttercup gets hit
 function updateLives() {
     livesBox.textContent = "❤️ ".repeat(lives);
 }
 
+// taking away fuzzy's health
 function hitFuzzy() {
     if (gameOver) return;
 
@@ -48,11 +79,16 @@ function hitFuzzy() {
     }
 }
 
+// when fuzzy hits the girl
 function hitGirl() {
     if (gameOver || jumping) return;
 
     lives--;
     updateLives();
+
+    // playing the hit sound
+    attackSound.currentTime = 0;
+    attackSound.play().catch(() => {});
 
     girl.classList.add("hit");
 
@@ -65,7 +101,7 @@ function hitGirl() {
     }
 }
 
-/* this is the punch throw by the player*/
+/* this is the punch thrown by the player */
 
 function punch() {
     if (!gameStarted || gameOver || attacking) return;
@@ -108,7 +144,7 @@ function punch() {
     };
 }
 
-/* this is to fuzzy attack back after a punch */
+/* fuzzy attacks back after a punch */
 
 function fuzzyPunch() {
     if (gameOver || !gameStarted) return;
@@ -175,8 +211,7 @@ function fuzzyPunch() {
     }, 3000);
 }
 
-
-/* this is the function for the bomb attack */
+/* this is the bomb attack */
 
 function bomb() {
     if (!gameStarted || gameOver || attacking) return;
@@ -224,7 +259,7 @@ function bomb() {
     };
 }
 
-/* this is for the lser attack  */
+/* buttercup's laser attack */
 
 function laser() {
     if (!gameStarted || gameOver || attacking) return;
@@ -252,7 +287,7 @@ function laser() {
     }, 850);
 }
 
-/* this is for the jump of the girls */
+/* making the girl jump */
 
 function jump() {
     if (!gameStarted || gameOver || jumping) return;
@@ -266,7 +301,7 @@ function jump() {
     }, 850);
 }
 
-/* this is for the attacks of fuzzy */
+/* fuzzy's different attacks */
 
 function fuzzyAttack() {
     if (gameOver || !gameStarted) return;
@@ -319,7 +354,7 @@ function fuzzyAttack() {
     }, 300);
 }
 
-/* this is the satrt button */
+/* starting the game */
 
 setTimeout(() => {
     if (gameOver) return;
@@ -335,20 +370,26 @@ setTimeout(() => {
 
 }, 3000);
 
-/* these are the attack buttons*/
+/* the buttons for buttercup's moves */
 
 document.querySelectorAll(".moves button").forEach(button => {
     button.addEventListener("click", () => {
+        playMusic();
+
         if (button.dataset.move === "punch") punch();
         if (button.dataset.move === "bomb") bomb();
         if (button.dataset.move === "laser") laser();
     });
 });
 
-/* this is for the keyboards attacks!! */
+/* keyboard controls */
 
 document.addEventListener("keydown", (e) => {
     if (gameOver) return;
+
+    if (e.code === "Enter" || e.code === "Space") {
+        playMusic();
+    }
 
     if (e.code === "Enter") {
         e.preventDefault();
@@ -361,7 +402,7 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-/* this for the end game */
+/* showing the final result */
 
 function endGame(won) {
     if (gameOver) return;
@@ -372,6 +413,9 @@ function endGame(won) {
     clearTimeout(attackTimer);
     clearTimeout(gameTimer);
     clearTimeout(fuzzyPunchTimer);
+
+    // stopping the music when the game ends
+    music.pause();
 
     document.querySelectorAll(".laser, .bomb, .explosion, .magic").forEach(item => {
         item.remove();

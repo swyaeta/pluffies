@@ -1,6 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 
+/* keeping everything the right size */
 * {
     box-sizing: border-box;
 }
@@ -22,7 +23,7 @@ body {
     background-repeat: no-repeat;
 }
 
-/* INTRO */
+/* the screen that shows before the game starts */
 
 .start {
     position: fixed;
@@ -52,7 +53,7 @@ body {
     margin: 12px 0;
 }
 
-/* GAME AREA */
+/* the main area where the game happens */
 
 .play {
     position: relative;
@@ -61,7 +62,7 @@ body {
     overflow: hidden;
 }
 
-/* CHARACTERS */
+/* setting up the girl and HIM */
 
 .character {
     position: absolute;
@@ -89,11 +90,13 @@ body {
     z-index: 5;
 }
 
+/* only showing HIM when the game is ready */
+
 #him.show {
     display: block;
 }
 
-/* LASER */
+/* making the girl's laser look glowy */
 
 .laser {
     position: absolute;
@@ -118,7 +121,7 @@ body {
     display: block;
 }
 
-/* HIM ATTACK */
+/* HIM's attack effect */
 
 .attack {
     display: none;
@@ -127,7 +130,23 @@ body {
     z-index: 8;
 }
 
-/* WARNING */
+/* the little button for the background music */
+
+#musicBtn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 15;
+    width: 42px;
+    height: 42px;
+    border: 3px solid #24150e;
+    border-radius: 50%;
+    background: #fff0d5;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* warning messages that appear during the game */
 
 #warning {
     position: absolute;
@@ -143,7 +162,7 @@ body {
     display: none;
 }
 
-/* LIVES */
+/* showing how many lives the girl has left */
 
 #lives {
     position: absolute;
@@ -154,7 +173,7 @@ body {
     color: #850020;
 }
 
-/* RESULT BOARD */
+/* the board that appears at the end */
 
 .result {
     display: none;
@@ -184,6 +203,8 @@ body {
 
     transform: translate(-50%, -50%);
 }
+
+/* making the result board pop up */
 
 .result.show {
     display: flex;
@@ -219,7 +240,7 @@ body {
     line-height: 1.5;
 }
 
-/* PLAY AGAIN BUTTON */
+/* styling the play again button */
 
 .result button {
     margin-top: 14px;
@@ -252,7 +273,7 @@ body {
     outline-offset: 3px;
 }
 
-/* MOBILE */
+/* making everything fit on smaller screens */
 
 @media (max-width: 600px) {
     #girl {

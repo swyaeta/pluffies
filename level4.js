@@ -1,4 +1,3 @@
-
 const start = document.getElementById("start");
 const girls = document.querySelectorAll(".girlBox img");
 const mojo = document.getElementById("mojo");
@@ -7,6 +6,18 @@ const play = document.querySelector(".play");
 const result = document.getElementById("result");
 const teamLives = document.getElementById("teamLives");
 
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+// sound effects
+const mojoLaugh = new Audio("music/mojo.mp3");
+const attackSound = new Audio("music/attack.mp3");
+
+music.volume = 0.2;
+mojoLaugh.volume = 0.5;
+attackSound.volume = 0.5;
+
+let musicOn = true;
 let lives = 8;
 let mojoLives = 80;
 let gameOver = false;
@@ -15,12 +26,34 @@ let attacks = [];
 let attackTimer;
 let moveTimer;
 
-// show how many lives are left
+// show the lives the girls have left
 function updateLives() {
     teamLives.textContent = "❤️ ".repeat(lives);
 }
 
-// take one life from Mojo
+// turn the background music on and off
+function playMusic() {
+    if (musicOn) {
+        music.play().catch(() => {});
+        musicBtn.textContent = "🔊";
+    } else {
+        music.pause();
+        musicBtn.textContent = "🔇";
+    }
+}
+
+musicBtn.addEventListener("click", () => {
+    musicOn = !musicOn;
+    playMusic();
+});
+
+// play a sound from the beginning
+function playSound(sound) {
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+}
+
+// make Mojo lose one life whenever the girls attack
 function damageMojo() {
     if (gameOver) return;
 
@@ -35,7 +68,7 @@ function damageMojo() {
     }
 }
 
-// Bubbles and Buttercup shoot their lasers
+// Bubbles and Buttercup shoot their lasers at Mojo
 function laserAttack(girl) {
     const laser = document.createElement("div");
 
@@ -71,7 +104,7 @@ function laserAttack(girl) {
     damageMojo();
 }
 
-// Blossom punches Mojo
+// Blossom goes closer and punches Mojo
 function blossomAttack(girl) {
     girl.classList.remove("blossomPunch");
     void girl.offsetWidth;
@@ -80,6 +113,7 @@ function blossomAttack(girl) {
     setTimeout(damageMojo, 300);
 }
 
+// show a little message when all three girls attack together
 function teamCombo() {
     const message = document.createElement("div");
 
@@ -92,11 +126,11 @@ function teamCombo() {
     }, 1000);
 }
 
-//girls' attacks
+// decide which girl attacks when we click on her
 function attackGirl(girl) {
     if (gameOver) return;
 
-    // with only 2 lives left, everyone attacks together
+    // when they have only 2 lives left, all of them attack together
     if (lives <= 2) {
         girls.forEach(girl => {
             if (girl.id === "blossom") {
@@ -111,7 +145,7 @@ function attackGirl(girl) {
         return;
     }
 
-    // normally, only the clicked girl attacks
+    // otherwise, only the girl we click on attacks
     if (girl.id === "blossom") {
         blossomAttack(girl);
     } else {
@@ -128,14 +162,14 @@ function attackGirl(girl) {
     }
 }
 
-// clicking a girl makes her attack
+// clicking on a girl makes her use her power
 girls.forEach(girl => {
     girl.addEventListener("click", () => {
         attackGirl(girl);
     });
 });
 
-// move Mojo to a different spot
+// move Mojo around so he doesn't stay in one place
 function moveMojo() {
     if (gameOver) return;
 
@@ -145,7 +179,7 @@ function moveMojo() {
     boss.style.left = places[place] + "%";
 }
 
-// Mojo chooses a girl to attack
+// Mojo picks one of the girls to attack
 function mojoAttack() {
     if (gameOver || warning) return;
 
@@ -158,6 +192,9 @@ function mojoAttack() {
     warning.className = "warning";
     warning.textContent = "WATCH " + target + "!";
     play.appendChild(warning);
+
+    // Mojo laughs before attacking
+    playSound(mojoLaugh);
 
     girl.classList.add("girlHit");
 
@@ -177,6 +214,9 @@ function mojoAttack() {
         warning.remove();
         warning = null;
 
+        // play the hit sound when the attack lands
+        playSound(attackSound);
+
         lives--;
         updateLives();
 
@@ -190,7 +230,7 @@ function mojoAttack() {
     }, 700);
 }
 
-// show the result when the game ends
+// show who won when the game is over
 function endGame(win) {
     if (gameOver) return;
 
@@ -198,6 +238,8 @@ function endGame(win) {
 
     clearInterval(attackTimer);
     clearInterval(moveTimer);
+
+    music.pause();
 
     if (warning) {
         warning.remove();
@@ -214,10 +256,12 @@ function endGame(win) {
     }
 }
 
-// start the game
+// start everything after the intro
 function startGame() {
     start.style.display = "none";
     updateLives();
+
+    playMusic();
 
     attackTimer = setInterval(mojoAttack, 1300);
     moveTimer = setInterval(moveMojo, 700);

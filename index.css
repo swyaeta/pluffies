@@ -43,6 +43,28 @@ p {
     text-shadow: 0 0 8px #fff, 0 0 8px #fff;
 }
 
+/* music button */
+#musicBtn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 15;
+    width: 45px;
+    height: 45px;
+    border: 3px solid #24150e;
+    border-radius: 50%;
+    background: #fff0d5;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#musicBtn:hover {
+    transform: scale(1.1);
+    background: #ffd6e7;
+}
+
+
 .girls2 {
     height: 36vh;
     max-width: 90vw;

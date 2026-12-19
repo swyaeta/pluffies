@@ -1,6 +1,6 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 
+/* keeping the sizing easier to manage */
 * {
     box-sizing: border-box;
 }
@@ -22,7 +22,7 @@ body {
     background-repeat: no-repeat;
 }
 
-/* INTRO */
+/* the intro screen before the game starts */
 
 .start {
     position: fixed;
@@ -51,7 +51,7 @@ body {
     margin: 12px 0;
 }
 
-/* GAME AREA */
+/* this is where all the game stuff stays */
 
 .play {
     position: relative;
@@ -60,7 +60,7 @@ body {
     overflow: hidden;
 }
 
-/* CHARACTERS */
+/* setting up buttercup and fuzzy */
 
 .character {
     position: absolute;
@@ -85,6 +85,8 @@ body {
     z-index: 3;
 }
 
+/* buttercup jumping when space is pressed */
+
 #girl.jumping {
     animation: butterJump 0.85s ease-out;
 }
@@ -94,6 +96,8 @@ body {
     40% { transform: translateY(-170px); }
     100% { transform: translateY(0); }
 }
+
+/* making the characters shake a little when they get hit */
 
 #girl.hit,
 #fuzzy.hit {
@@ -106,6 +110,8 @@ body {
     75% { transform: translateX(15px); }
 }
 
+/* fuzzy moves when he attacks */
+
 #fuzzy.moving {
     animation: fuzzyMove 0.5s ease;
 }
@@ -115,7 +121,27 @@ body {
     50% { transform: translateX(-25px); }
 }
 
-/* BUTTONS */
+/* the little button for turning music on and off */
+
+#musicBtn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 15;
+
+    width: 42px;
+    height: 42px;
+
+    border: 3px solid #24150e;
+    border-radius: 50%;
+
+    background: #fff0d5;
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+/* the three buttons for buttercup's moves */
 
 .moves {
     position: absolute;
@@ -145,7 +171,7 @@ body {
     transform: scale(0.9);
 }
 
-/* PUNCH */
+/* showing the punch */
 
 .attack {
     position: absolute;
@@ -155,7 +181,7 @@ body {
     pointer-events: none;
 }
 
-/* BOMB */
+/* the bomb buttercup throws */
 
 .bomb {
     position: absolute;
@@ -164,7 +190,7 @@ body {
     pointer-events: none;
 }
 
-/* EXPLOSION */
+/* making the explosion appear and disappear */
 
 .explosion {
     position: absolute;
@@ -191,7 +217,7 @@ body {
     }
 }
 
-/* LASER */
+/* buttercup's laser effect */
 
 .laser {
     position: absolute;
@@ -239,7 +265,7 @@ body {
     }
 }
 
-/* FUZZY ATTACKS */
+/* fuzzy's attacks coming towards buttercup */
 
 .magic {
     position: absolute;
@@ -262,7 +288,7 @@ body {
     font-size: 60px;
 }
 
-/* LIVES */
+/* keeping track of buttercup's lives */
 
 #lives {
     position: absolute;
@@ -273,7 +299,7 @@ body {
     color: #70452d;
 }
 
-/* RESULT BOARD */
+/* the board that appears when the game ends */
 
 .result {
     display: none;
@@ -303,6 +329,8 @@ body {
 
     transform: translate(-50%, -50%);
 }
+
+/* popping the result board onto the screen */
 
 .result.show {
     display: flex;
@@ -338,7 +366,7 @@ body {
     line-height: 1.5;
 }
 
-/* PLAY AGAIN BUTTON */
+/* styling the play again button */
 
 .result button {
     margin-top: 14px;
@@ -371,7 +399,7 @@ body {
     outline-offset: 3px;
 }
 
-/* MOBILE */
+/* making the game fit smaller screens too */
 
 @media (max-width: 600px) {
     #girl {

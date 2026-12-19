@@ -11,6 +11,36 @@ const resultTitle = document.getElementById("resultTitle");
 const resultText = document.getElementById("resultText");
 const warning = document.getElementById("warning");
 
+// adding the music and hit sound
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+music.volume = 0.2;
+
+const attackSound = new Audio("music/attack.mp3");
+attackSound.volume = 0.5;
+
+let musicOn = true;
+
+function playMusic() {
+    if (musicOn) {
+        music.play().catch(() => {});
+    }
+}
+
+// turning the music on and off
+musicBtn.addEventListener("click", () => {
+    musicOn = !musicOn;
+
+    if (musicOn) {
+        playMusic();
+        musicBtn.textContent = "🔊";
+    } else {
+        music.pause();
+        musicBtn.textContent = "🔇";
+    }
+});
+
 const characters = {
     buttercup: "images/buttercup.png",
     blossom: "images/blossom.png",
@@ -32,10 +62,12 @@ let hideTimer;
 let introTimer;
 let warningTimer;
 
+// updating the hearts
 function updateLives() {
     livesBox.textContent = "❤️ ".repeat(lives);
 }
 
+// showing the final result
 function endGame(won) {
     if (gameOver) return;
 
@@ -48,6 +80,9 @@ function endGame(won) {
     clearTimeout(hideTimer);
     clearTimeout(introTimer);
     clearTimeout(warningTimer);
+
+    // stopping the music when the game ends
+    music.pause();
 
     him.classList.remove("show");
     laser.classList.remove("show");
@@ -65,11 +100,16 @@ function endGame(won) {
     }
 }
 
+// when HIM attacks the girl
 function hitGirl() {
     if (gameOver) return;
 
     lives--;
     updateLives();
+
+    // playing the hit sound
+    attackSound.currentTime = 0;
+    attackSound.play().catch(() => {});
 
     girl.animate([
         { opacity: 1 },
@@ -86,6 +126,7 @@ function hitGirl() {
     }
 }
 
+// taking away HIM's health
 function hitHim() {
     if (gameOver) return;
 
@@ -104,6 +145,7 @@ function hitHim() {
     }
 }
 
+// making HIM appear in different places
 function randomPosition() {
     const positions = [
         { left: "5%", top: "15%" },
@@ -123,6 +165,7 @@ function randomPosition() {
     him.style.bottom = "auto";
 }
 
+// turning HIM towards the girl
 function turnHim() {
     const girlRect = girl.getBoundingClientRect();
     const himRect = him.getBoundingClientRect();
@@ -134,6 +177,7 @@ function turnHim() {
     }
 }
 
+// making the girl face HIM
 function turnGirl() {
     const girlRect = girl.getBoundingClientRect();
     const himRect = him.getBoundingClientRect();
@@ -145,6 +189,7 @@ function turnGirl() {
     }
 }
 
+// showing HIM on the screen
 function showHim() {
     if (gameOver || !gameStarted) return;
 
@@ -163,6 +208,7 @@ function showHim() {
     }, 900);
 }
 
+// when HIM attacks the girl
 function himAttack() {
     if (gameOver || !himVisible) return;
 
@@ -180,8 +226,12 @@ function himAttack() {
     }, 300);
 }
 
+// shooting a laser when HIM is clicked
 function shootLaser() {
     if (!gameStarted || gameOver || !himVisible) return;
+
+    // starting the music after the first click
+    playMusic();
 
     himVisible = false;
     clearTimeout(attackTimer);
@@ -223,6 +273,7 @@ function shootLaser() {
 
 him.addEventListener("click", shootLaser);
 
+// showing the intro before the game begins
 function startGame() {
     start.style.display = "flex";
 
