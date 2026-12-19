@@ -1,0 +1,458 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lilita One', cursive;
+    overflow: hidden;
+    background: #95d1fc;
+}
+
+/* main game area */
+
+.play {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    background: url("images/bg4.png") center bottom / auto 120% no-repeat;
+}
+
+/* lives at the top */
+
+#teamLives {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 25px;
+    z-index: 10;
+}
+
+/* placing the girls */
+
+.team {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.girlBox {
+    position: absolute;
+    width: 170px;
+    height: 180px;
+    z-index: 4;
+}
+
+.girlBox:nth-child(1) {
+    left: 7%;
+    top: 5%;
+}
+
+.girlBox:nth-child(2) {
+    left: 7%;
+    bottom: 0;
+    width: 110px;
+    height: 120px;
+}
+
+.girlBox:nth-child(3) {
+    right: 7%;
+    bottom: 0;
+    width: 110px;
+    height: 120px;
+}
+
+.girlBox img {
+    width: 105px;
+    height: 115px;
+    object-fit: contain;
+    cursor: pointer;
+    pointer-events: auto;
+    filter: drop-shadow(3px 5px 3px #0008);
+}
+
+.girlBox:first-child img {
+    width: 170px;
+    height: 180px;
+}
+
+.girlBox img:hover {
+    filter: drop-shadow(0 0 10px white);
+}
+
+/* red glow when Mojo attacks a girl */
+
+.girlHit {
+    filter: drop-shadow(0 0 18px red) !important;
+}
+
+/* hiding the extra stuff under the girls */
+
+.girlBox p,
+.girlBox button,
+.girlBox div,
+.moves {
+    display: none;
+}
+
+/* Mojo's position and size */
+
+.boss {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    z-index: 3;
+    transition: left .5s;
+}
+
+#mojo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(3px 5px 5px #0008);
+}
+
+/* warning before Mojo attacks */
+
+.warning {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    color: black;
+    font-size: 36px;
+    text-align: center;
+    z-index: 15;
+    animation: warningFlash .5s infinite alternate;
+}
+
+@keyframes warningFlash {
+    from {
+        opacity: .6;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* laser effects */
+
+.blueLaser,
+.greenLaser {
+    position: absolute;
+    height: 9px;
+    border-radius: 10px;
+    transform-origin: left center;
+    z-index: 7;
+    animation: laserShot .35s forwards;
+}
+
+.blueLaser {
+    background: #00cfff;
+    box-shadow: 0 0 12px #5ddff6;
+}
+
+.greenLaser {
+    background: #63ff00;
+    box-shadow: 0 0 12px #7cff00;
+}
+
+@keyframes laserShot {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Blossom's punch */
+
+.blossomPunch {
+    animation: blossomPunch .65s;
+}
+
+@keyframes blossomPunch {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(260px, 250px) scale(1.15);
+    }
+}
+
+/* Mojo gets hit */
+
+.mojoHit {
+    animation: mojoHit .25s;
+}
+
+@keyframes mojoHit {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-12px);
+    }
+
+    50% {
+        transform: translateX(12px);
+    }
+
+    75% {
+        transform: translateX(-8px);
+    }
+}
+
+/* Mojo jumps */
+
+.mojoJump {
+    animation: mojoJump .7s;
+}
+
+@keyframes mojoJump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    35% {
+        transform: translateY(-180px);
+    }
+}
+
+/* Bubbles and Buttercup's attacks */
+
+.bubbleBlast {
+    animation: bubbleBlast .6s;
+}
+
+@keyframes bubbleBlast {
+    0% {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+.buttercupAttack {
+    animation: buttercupAttack .35s;
+}
+
+@keyframes buttercupAttack {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* screen shakes when Mojo attacks */
+
+.shake {
+    animation: shake .3s;
+}
+
+@keyframes shake {
+    25% {
+        transform: translate(-7px, 3px);
+    }
+
+    50% {
+        transform: translate(7px, -3px);
+    }
+
+    75% {
+        transform: translate(-4px, 2px);
+    }
+}
+
+/* starting message */
+
+.start {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #260d1bdc;
+}
+
+.intro {
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    background: #f20c41;
+    color: #fffefb;
+    border: 3px solid #e8b94f;
+    border-radius: 18px;
+    line-height: 1.8;
+}
+
+.intro h2 {
+    font-size: 27px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #fff3d1;
+    font-size: 17px;
+}
+
+/* what happens at the end of the game */
+
+.result {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 25;
+    width: 90%;
+    max-width: 520px;
+    padding: 35px 25px;
+    background: #f20c41;
+    color: #fffefb;
+    border: 4px solid #e8b94f;
+    border-radius: 18px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.result h1 {
+    font-size: 40px;
+    font-weight: normal;
+}
+
+.result p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #fff3d1;
+    line-height: 1.5;
+}
+
+.result button {
+    margin-top: 10px;
+    padding: 10px 25px;
+    background: #ffdf75;
+    color: #850020;
+    border: 3px solid #4d0013;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.result button:active {
+    transform: scale(.95);
+}
+
+/* making things fit on smaller screens */
+
+@media (max-width: 700px) {
+    .play {
+        background-size: auto 115%;
+    }
+
+    #teamLives {
+        top: 15px;
+        font-size: 20px;
+    }
+
+    .girlBox:nth-child(1) {
+        left: 2%;
+        top: 5%;
+        width: 115px;
+        height: 130px;
+    }
+
+    .girlBox:nth-child(2) {
+        left: 2%;
+        width: 80px;
+        height: 90px;
+    }
+
+    .girlBox:nth-child(3) {
+        right: 2%;
+        width: 80px;
+        height: 90px;
+    }
+
+    .girlBox:first-child img {
+        width: 115px;
+        height: 130px;
+    }
+
+    .girlBox:nth-child(2) img,
+    .girlBox:nth-child(3) img {
+        width: 75px;
+        height: 85px;
+    }
+
+    .boss {
+        width: 205px;
+        height: 205px;
+    }
+
+    .warning {
+        font-size: 27px;
+    }
+
+    .intro {
+        padding: 22px;
+    }
+
+    .intro h2 {
+        font-size: 21px;
+    }
+
+    .intro p {
+        font-size: 14px;
+    }
+
+    .result {
+        padding: 28px 18px;
+    }
+
+    .result h1 {
+        font-size: 32px;
+    }
+
+    @keyframes blossomPunch {
+        50% {
+            transform: translate(130px, 180px) scale(1.1);
+        }
+    }
+
+    @keyframes mojoJump {
+        35% {
+            transform: translateY(-100px);
+        }
+    }
+}
