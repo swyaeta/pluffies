@@ -5,14 +5,17 @@ Pluffies is a little browser game inspired by the Powerpuff Girls! Pick your fav
 ## Pages
 
 **Home Page (`index.html`)**
+<img width="1394" height="806" alt="Screenshot (2237)" src="https://github.com/user-attachments/assets/6693844f-61f0-442c-880c-7acd9407e89c" />
 
 The main page where the adventure begins. Click Start to enter the game!
 
 **Level Selection (`level.html`)**
+<img width="1422" height="842" alt="Screenshot (2238)" src="https://github.com/user-attachments/assets/389bc4a2-72cd-4edb-9884-f35b31b9521e" />
 
 Choose which villain you want to fight. There are four different levels to explore.
 
 **Character Selection (`option.html`)**
+<img width="1410" height="846" alt="Screenshot (2239)" src="https://github.com/user-attachments/assets/01c3bacf-1d01-4b11-af7d-a19b61b0a4bf" />
 
 Choose between Blossom, Bubbles and Buttercup before starting your level.
 
@@ -43,6 +46,15 @@ It's time for the final fight at Mojo Jojo's observatory! Click on the girls to 
 - Sound effects and background music.
 - Music on/off controls.
 - Win and lose screens.
+## Some screenshots:
+<img width="1270" height="743" alt="Screenshot (2236)" src="https://github.com/user-attachments/assets/6a6b1858-1972-4878-90be-1b1e9ce5f4d2" />
+
+<img width="1278" height="725" alt="Screenshot (2240)" src="https://github.com/user-attachments/assets/1a71812e-82ec-4d56-a365-40faa5b8e629" />
+
+<img width="1819" height="852" alt="Screenshot (2222)" src="https://github.com/user-attachments/assets/8b4669fd-8398-4d43-96ff-2cca76941ecc" />
+
+<img width="1286" height="653" alt="Screenshot (2241)" src="https://github.com/user-attachments/assets/a7fb214b-235e-43cd-8d01-202219599407" />
+
 
 ### Built With
 
