@@ -32,7 +32,7 @@ function updateLives() {
     teamLives.textContent = "❤️ ".repeat(lives);
 }
 
-// try to play the background music
+
 function playMusic() {
     music.play().then(() => {
         musicOn = true;
@@ -54,13 +54,12 @@ musicBtn.addEventListener("click", () => {
     }
 });
 
-// play a sound from the beginning
 function playSound(sound) {
     sound.currentTime = 0;
     sound.play().catch(() => {});
 }
 
-// make Mojo lose one life whenever the girls attack
+// make Mojo lose one life
 function damageMojo() {
     if (gameOver) return;
 
@@ -152,7 +151,6 @@ function attackGirl(girl) {
         return;
     }
 
-    // otherwise, only the girl we click on attacks
     if (girl.id === "blossom") {
         blossomAttack(girl);
     } else {
@@ -176,7 +174,7 @@ girls.forEach(girl => {
     });
 });
 
-// move Mojo around so he doesn't stay in one place
+
 function moveMojo() {
     if (gameOver) return;
 
@@ -199,9 +197,6 @@ function mojoAttack() {
     warning.className = "warning";
     warning.textContent = "WATCH " + target + "!";
     play.appendChild(warning);
-
-    // Mojo laughs before attacking
-    playSound(mojoLaugh);
 
     girl.classList.add("girlHit");
 
@@ -243,6 +238,9 @@ function endGame(win) {
 
     gameOver = true;
 
+    // Mojo laughs one last time
+    playSound(mojoLaugh);
+
     clearInterval(attackTimer);
     clearInterval(moveTimer);
 
@@ -265,10 +263,13 @@ function endGame(win) {
     }
 }
 
-// start everything after the intro
+
 function startGame() {
     start.style.display = "none";
     updateLives();
+
+    // Mojo laughs when the game begins
+    playSound(mojoLaugh);
 
     // try to start the music automatically
     playMusic();
