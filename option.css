@@ -1,13 +1,33 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
 
-/* makes the bg*/
+/* keeping everything the right size */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
-    background-size: cover;
+    min-height: 100vh;
+    padding: 20px 15px 35px;
+    font-family: 'Lilita One', cursive;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-size: 100% 100%;
     background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     transition: background 0.5s ease;
 }
 
-/* the bg for buttercup */
+/* buttercup green */
 body.buttercup {
     background-color: #dfffaa;
     background-image:
@@ -23,7 +43,7 @@ body.buttercup {
         linear-gradient(90deg, #a9e8a0, #d8f5a0, #f5ffc9);
 }
 
-/* the bg for blossom */
+/* blossom pink */
 body.blossom {
     background-color: #ffd4e0;
     background-image:
@@ -39,7 +59,7 @@ body.blossom {
         linear-gradient(90deg, #ffb6cc, #ffd4df, #fff0d9);
 }
 
-/* the bg for bubbles*/
+/* bubbles blue */
 body.bubbles {
     background-color: #c8f1ff;
     background-image:
@@ -55,33 +75,37 @@ body.bubbles {
         linear-gradient(90deg, #91e4f5, #c4efff, #e5f8ff);
 }
 
+/* the title and little text */
 h1 {
-    font-size: 70px;
+    margin: 15px 0;
+    font-size: clamp(38px, 6vw, 70px);
     color: rgb(216, 68, 112);
     font-family: 'Lilita One', cursive;
-    text-align:center
+    font-weight: normal;
+    text-align: center;
 }
 
 p {
-    color: #000000;
-    text-align:center;
-    font-size:14px;
-    margin-top:-30px;
-    font-family: arial black
+    color: #000;
+    text-align: center;
+    font-size: clamp(12px, 1.5vw, 14px);
+    margin: 0 0 20px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
 }
 
 /* music button */
 #musicBtn {
-    position: absolute;
+    position: fixed;
     top: 20px;
     right: 25px;
     z-index: 15;
-    width: 45px;
-    height: 45px;
+    width: 42px;
+    height: 42px;
     border: 3px solid #24150e;
     border-radius: 50%;
     background: #fff0d5;
-    font-size: 21px;
+    font-size: 20px;
     cursor: pointer;
     transition: 0.2s;
 }
@@ -91,66 +115,75 @@ p {
     background: #ffd6e7;
 }
 
-
-.box{
-    width:40%;
-    height:60%;
-    background-color: antiquewhite;
-    border:8px rgb(0, 0, 0) solid;
-    align-items:center;
+/* the box where the girl appears */
+.box {
+    position: relative;
+    width: min(80%, 500px);
+    height: clamp(280px, 42vw, 380px);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    display:flex ;
-    position: absolute;
-    left:30%;
-    top:40%
-
+    margin: 10px auto 0;
+    background-color: antiquewhite;
+    border: 8px solid #000;
 }
 
-.character{
-    width:70%;
-    margin-left:40px
+/* the girl image */
+.character {
+    width: 70%;
+    height: 90%;
+    object-fit: contain;
 }
 
+/* the two arrows */
 .button {
-    position: absolute;
-    top: 110%;
-    width: 55px;
-    height: 55px;
-    background-color:rgb(216, 68, 112);
+    width: clamp(45px, 5vw, 55px);
+    height: clamp(45px, 5vw, 55px);
+    margin: 20px 8px 0;
+    flex-shrink: 0;
+    background-color: rgb(216, 68, 112);
     color: white;
-    border: 4px solid rgb(0, 0, 0);
+    border: 4px solid #000;
     border-radius: 10px;
-    font-size: 28px;
+    font-size: clamp(22px, 2.5vw, 28px);
     font-family: 'Lilita One', cursive;
     cursor: pointer;
-    box-shadow: 4px 4px 0px rgb(25, 17, 11);
+    box-shadow: 4px 4px 0 #19110b;
     transition: 0.2s ease;
 }
 
-#switch1 {
-    left: 43%;
+#switch1,
+#switch2 {
+    position: static;
 }
 
-#switch2 {
-    left: 52%;
+#switch1, #switch2 {
+    display: inline-block;
+    position: static;
+    margin: 20px 8px 0;
+}
+
+.go {
+    display: flex;
+    margin: 25px auto 0;
 }
 
 
 .button:active {
     transform: translateY(3px);
-    box-shadow: 1px 1px 0px rgb(26, 16, 10);
+    box-shadow: 1px 1px 0 #1a100a;
 }
 
+/* go to the level and defeat the vilains HHAHHA */
 .go {
-    position: absolute;
-    top: 130%;            
-    left: 51%;
-    transform: translateX(-50%);   
     display: flex;
     justify-content: center;
     align-items: center;
     width: 120px;
     height: 50px;
+    flex-shrink: 0;
+    margin: 30px auto 0;
     color: rgb(255, 225, 235);
     background-color: rgb(182, 42, 89);
     font-size: 26px;
@@ -158,12 +191,74 @@ p {
     text-decoration: none;
     border: 5px solid #000;
     border-radius: 20px;
-    box-shadow: 4px 4px 0 rgb(7, 6, 4);
+    box-shadow: 4px 4px 0 #070604;
     cursor: pointer;
-    transition: transform .1s, box-shadow .1s;
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .go:active {
-    transform: translateX(-50%) scale(.95);   /* keep the centering while pressed */
-    box-shadow: 2px 2px 0 rgb(52, 46, 32);
+    transform: scale(0.95);
+    box-shadow: 2px 2px 0 #342e20;
+}
+
+/* making everything fit on smaller screens */
+@media (max-width: 600px) {
+    body {
+        padding: 45px 12px 30px;
+    }
+
+    h1 {
+        font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .box {
+        width: min(85%, 500px);
+        height: clamp(260px, 65vw, 340px);
+        border-width: 6px;
+    }
+
+    .character {
+        width: 85%;
+        height: 90%;
+    }
+
+    #musicBtn {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .go {
+        margin-top: 25px;
+    }
+}
+
+/* short laptop screens */
+@media (max-height: 600px) and (min-width: 601px) {
+    body {
+        padding-top: 8px;
+        padding-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 42px;
+        margin: 5px 0;
+    }
+
+    p {
+        margin-bottom: 10px;
+    }
+
+    .box {
+        height: 260px;
+    }
+
+    .button {
+        margin-top: 12px;
+    }
+
+    .go {
+        margin-top: 15px;
+    }
 }
